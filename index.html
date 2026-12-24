@@ -1,4 +1,49 @@
 <h1>Interview Practice</h1>
-<p id="question">Tell me about a time you had to juggle multiple projects at once? How did you organize your time?</p>
-<button onclick="document.getElementById('question').textContent = 'Tell me about a challenge you faced.'"> Next Question
-</button>
+<p id="question">Tell me about yourself.</p>
+<button onclick="showNextQuestion()">Next Question</button>
+
+<!-- STYLE: how the button looks -->
+<style>
+  button {
+    background-color: #1f4fd8;
+    color: white;
+    font-size: 18px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* A darker blue when the mouse is over the button */
+  button:hover {
+    background-color: #163a9e;
+  }
+</style>
+
+<!-- SCRIPT: what the button does -->
+<script>
+  // The list of questions. To add one, put it in quotes with a comma after it.
+  const questions = [
+    "Tell me about yourself.",
+    "Walk me through your resume.",
+    "Why are you interested in this role?",
+    "Why are you leaving your current role?",
+    "What's an area you are still growing in?",
+    "Describe a conflict with a coworker. What happened and what next steps did you take?",
+  ];
+
+  // Our place in the list. Computers count from 0, so 0 is the first question.
+  let current = 0;
+
+  // This runs each time the button is clicked.
+  function showNextQuestion() {
+    current = current + 1;
+
+    // After the last question, go back to the first one.
+    if (current === questions.length) {
+      current = 0;
+    }
+
+    document.getElementById("question").textContent = questions[current];
+  }
+</script>
